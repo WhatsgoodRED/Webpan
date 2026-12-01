@@ -14,7 +14,7 @@ One site template, one config per drop. Animal + garment change; layout, motion 
 ## Fixed rules
 - **Model:** Yas Min in every drop. Higgsfield element id `ea5f40fd-652a-4771-8e13-4571de9db463` (handle `yasmin`). Put `<<<ea5f40fd-652a-4771-8e13-4571de9db463>>>` in every prompt that shows her. Never use a generated image of her as a face reference — only the element. That stops the face drifting.
 - **Garment consistency:** still B (Yas Min + animal + garment) is the garment reference for every product shot.
-- **Accent colour** = the animal's eye colour. Yas Min's yellow gloves carry it when it's amber/gold.
+- **Accent colour** = the animal's eye colour, used on the page only (ring, progress line, buy button). No yellow gloves or other accessories in that colour on Yas Min.
 - **Cost:** Yas Min drop ≈ 200 Higgsfield credits (stills ~10, product shots ~30, two 5 s Seedance 2.5 1080p takes ~160). Quote with `estimate_*_cost` before each video. Never retry a failed generation without saying so.
 - **Models:** stills + product shots `gpt_image_2_6` (quality high, 2k). Film `seedance_2_5`: take 1 `omni_reference` (start_image = still A, image_references = still B + Yas Min portrait), take 2 `video_extension` forward from take 1.
 - **Finish:** join takes with ffmpeg, check the seam (mean pixel diff last→first frame), first frame → hero-first.jpg, last → hero-last.jpg, encode H.264 CRF 24 + AAC, keep film.mp4 under 15 MB.
