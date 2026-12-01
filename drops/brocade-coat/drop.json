@@ -1,0 +1,36 @@
+{
+  "slug": "brocade-coat",
+  "note": "Live in the repo root. One garment, several animals; the site switches between them. Site copy lives in the DROP object in index.html.",
+  "garment": {
+    "name": "The Brocade Coat",
+    "reference_media": "591b3447-ba57-4e89-aafd-737845a7397f",
+    "description": "long red floral brocade coat: floor-length, fitted, notched lapels, worn open, deep red with pink and rose peony brocade",
+    "styling": "black turtleneck, black slim trousers, pointed black boots, bare hands with silver rings, no gloves",
+    "product_shots": {
+      "front": "cfb13bd2-7f41-48a4-886e-8812a8f3209b",
+      "back": "f4171abe-09ea-4148-ac3f-10acb7b88a65",
+      "detail": "e0af786e-141a-4028-b994-9604fb64a12b",
+      "lining": "055e0064-7d52-46f2-a46a-8372859286e8"
+    }
+  },
+  "yasmin_element": "ea5f40fd-652a-4771-8e13-4571de9db463",
+  "yasmin_face_ref": "dd82cfe7-f309-4675-8445-117b1dddad32",
+  "animals": {
+    "leopard": {"studio": "deep midnight navy", "theme": {"bg": "#16213B", "accent": "#E8A317"},
+      "still_a": "dde5b842-0d38-44be-af7a-0cf04efa2aed", "still_b": "22a1c40b-fe1f-4fa7-ae66-45eed854595d",
+      "take_1": "fba5af5e-57f6-4452-be8c-05ca744f026c", "take_2": "1b48ae9e-ffe6-40f1-8127-e811a6d64309",
+      "portrait": "6a8ad4db-628d-4996-9255-d11162588a99", "walk": "ed8bd77a-f2fb-4ecf-95f9-35a7a6194658"},
+    "tiger": {"studio": "deep forest green", "theme": {"bg": "#1D3A2C", "accent": "#F2A93B"},
+      "still_a": "5aa1cadb-98c8-439d-8510-2c9fba6a9905", "still_b": "fe34945f-6a2b-42fd-ad5b-220d7d376637",
+      "take_1": "c83ab3ee-b955-4425-9bde-e33f0d2bb847", "take_2": "f3f5cf08-38b4-4f94-932a-360d28266511",
+      "portrait": "3c824d9d-d6b3-4716-8989-c1dc1b75a375", "walk": "6c2d115c-8cdf-46a4-a893-4f843550162b"},
+    "bear": {"studio": "cool slate grey", "theme": {"bg": "#474D54", "accent": "#D49A45"},
+      "still_a": "82d4e79c-0fe8-4fdf-a027-6b32c5b19c68", "still_b": "ca7b1ca2-ab70-4ef7-ac90-4e97a5ddef06",
+      "take_1": "51d4c7b6-83bc-449b-bb5f-c2b20a08bef7", "take_2": "aaf16e8d-45d5-489d-a7cd-5eb2a82d90fc",
+      "portrait": "39c854f0-6075-4726-a6b6-6d6c99a51517", "walk": "84364322-f451-4711-8c64-0e52e829586f"},
+    "python": {"studio": "deep plum", "theme": {"bg": "#3A1C38", "accent": "#E0B84B"},
+      "still_a": "eb72e32c-5b35-4ef6-b9f1-d66e7719b738", "still_b": "3d9945f3-c1e0-49b5-9f55-5434d036868f",
+      "take_1": "b6e7134d-dc8f-43a6-a265-7616dac41e13", "take_2": "6b3bb3fa-ef2a-4d74-b4de-cac1ebbab493",
+      "portrait": "be9e1846-115f-47ce-9ac8-4e867e1c49eb", "walk": "3cfc5b2f-1c60-4d23-8f29-fbcfc4f64b28"}
+  }
+}

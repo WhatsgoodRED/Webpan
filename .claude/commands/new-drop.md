@@ -1,8 +1,10 @@
 ---
-description: Make a new animal × garment drop with Yas Min. Usage: /new-drop <animal> <garment>
+description: Make a new drop or add an animal. Usage: /new-drop <animal> <garment>  |  /new-drop add <animal>
 ---
 
-New drop: animal = first words of $ARGUMENTS, garment = the rest.
+If $ARGUMENTS starts with `add`: add one animal to the live drop. Skip product shots, generate still A, still B, take 1, take 2, portrait, walk-away for that animal with the live garment's reference photo, put them in `assets/<animal>/`, add one object to `DROP.animals` in index.html, record the job ids in the live drop.json, push.
+
+Otherwise, new drop: animal = first words of $ARGUMENTS, garment = the rest (ask for a photo of the garment if there is none).
 
 1. Read CLAUDE.md and brief/template.md.
 2. Write `drops/<slug>/drop.json`: copy the shape of `drops/black-leopard-bomber/drop.json` and fill it for this animal and garment:

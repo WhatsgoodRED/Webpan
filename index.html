@@ -4,50 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>MELANIST — Drop 01</title>
+<title>MELANIST — The Brocade Coat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Azeret+Mono:wght@400;500&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ===== DESIGN SYSTEM: tokens are filled from DROP.theme at runtime ===== */
+/* DESIGN SYSTEM: --bg and --accent change per animal (from DROP.animals[].theme); ink, bone and type stay. */
 :root{
-  --bg:#7A0C12;      /* studio colour (crimson) */
-  --ink:#0C0A0A;     /* near-black */
-  --bone:#EEE7DB;    /* light neutral */
-  --accent:#E8A317;  /* the animal's eye colour */
+  --bg:#16213B; --ink:#0C0A0A; --bone:#EEE7DB; --accent:#E8A317;
   --display:'Anton',Impact,sans-serif;
   --body:'Familjen Grotesk',system-ui,sans-serif;
   --mono:'Azeret Mono',ui-monospace,monospace;
   --pad:clamp(20px,4vw,56px);
 }
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,video{display:block;max-width:100%}
 a{color:inherit}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.fade{transition:background-color .6s ease,color .6s ease}
 
-/* ----- top bar ----- */
-.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);mix-blend-mode:normal;pointer-events:none}
+/* top bar + animal switcher */
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px var(--pad);pointer-events:none}
 .bar>*{pointer-events:auto}
-.logo{font-family:var(--display);font-size:22px;letter-spacing:.06em;text-decoration:none}
-.bag{background:none;border:1px solid rgba(238,231,219,.4);color:var(--bone);border-radius:999px;padding:9px 16px}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:.06em;text-decoration:none;justify-self:start}
+.bag{justify-self:end;background:none;border:1px solid rgba(238,231,219,.4);color:var(--bone);border-radius:999px;padding:9px 16px}
+.switch{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(12,10,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(238,231,219,.18)}
+.switch button{border:0;background:transparent;color:var(--bone);border-radius:999px;min-height:40px;padding:0 16px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s}
+.switch button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.switch button:not([aria-pressed=true]):hover{background:rgba(238,231,219,.12)}
 
-/* ----- hero ----- */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--bg)}
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--bg)}
 .hero .poster,.hero video,.hero .endframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .poster{animation:breathe 9s ease-in-out infinite;transform-origin:62% 45%}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 .hero video,.hero .endframe{opacity:0;transition:opacity .5s ease}
 .hero.playing video{opacity:1}
 .hero.ended .endframe{opacity:1}
-.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,10,.85) 0%,rgba(12,10,10,.15) 45%,rgba(12,10,10,0) 70%);pointer-events:none}
+.hero .poster.swap{animation:swapIn .7s ease both}
+@keyframes swapIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,10,.88) 0%,rgba(12,10,10,.15) 45%,rgba(12,10,10,0) 70%);pointer-events:none}
 .copy{position:absolute;left:var(--pad);bottom:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;transition:opacity .4s}
-.copy h1{font-family:var(--display);font-weight:400;font-size:clamp(64px,11vw,168px);line-height:.88;margin:10px 0 14px;text-transform:uppercase}
-.copy p{max-width:34ch;margin:0;font-size:17px;line-height:1.45;color:rgba(238,231,219,.86)}
+.copy h1{font-family:var(--display);font-weight:400;font-size:clamp(60px,11vw,168px);line-height:.88;margin:10px 0 14px;text-transform:uppercase}
+.copy p{max-width:36ch;margin:0;font-size:17px;line-height:1.45;color:rgba(238,231,219,.86)}
 .hero.playing .copy,.hero.ended .copy{opacity:0;pointer-events:none}
-.play{position:relative;width:116px;height:116px;flex:none;border-radius:50%;border:0;background:var(--ink);color:var(--bone);display:grid;place-items:center;gap:4px;padding:0}
+.play{position:relative;width:116px;height:116px;flex:none;border-radius:50%;border:0;background:var(--ink);color:var(--bone);display:grid;place-items:center;padding:0}
 .play svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
 .play svg.ring circle{fill:none;stroke-width:2}
 .play .track{stroke:rgba(238,231,219,.15)}
@@ -66,9 +70,9 @@ button{font:inherit;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--bone)}
 .btn.accent{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 
-/* ----- product ----- */
+/* product */
 .product{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px);padding:clamp(64px,8vw,120px) var(--pad);background:var(--ink)}
-.gallery{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:start}
+.gallery{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start}
 .thumbs{display:flex;flex-direction:column;gap:10px}
 .thumbs button{padding:0;border:1px solid transparent;background:none;border-radius:4px;overflow:hidden;opacity:.55;transition:opacity .2s}
 .thumbs button[aria-pressed=true]{opacity:1;border-color:var(--accent)}
@@ -91,24 +95,25 @@ legend{margin-bottom:10px}
 .add{width:100%;justify-content:center}
 .note{margin-top:12px;color:rgba(238,231,219,.6);font-size:14px;min-height:1.4em}
 
-/* ----- fact band ----- */
-.band{background:var(--bg);padding:clamp(56px,8vw,110px) var(--pad);display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,80px);align-items:center}
-.band .big{font-family:var(--display);font-size:clamp(96px,16vw,240px);line-height:.85;color:var(--bone)}
+/* fact band */
+.band{background:var(--bg);padding:clamp(56px,8vw,110px) var(--pad);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.band .big{font-family:var(--display);font-size:clamp(88px,15vw,230px);line-height:.85;color:var(--bone);white-space:nowrap}
 .band p{font-size:clamp(18px,2vw,24px);line-height:1.45;max-width:38ch;margin:12px 0 0}
 
-/* ----- look ----- */
+/* look */
 .look{padding:clamp(64px,8vw,120px) var(--pad)}
-.look-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px}
+.look-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .look-head h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,72px);margin:0;text-transform:uppercase}
 .look-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .look-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.others{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 
-/* ----- signup ----- */
+/* signup */
 .signup{padding:clamp(64px,8vw,120px) var(--pad);border-top:1px solid rgba(238,231,219,.12);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
 .signup h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,96px);line-height:.9;margin:10px 0 0;text-transform:uppercase}
 .signup form{display:flex;gap:10px;flex-wrap:wrap}
 .signup label{width:100%}
-.signup input{flex:1;min-width:200px;height:52px;border-radius:999px;border:1px solid rgba(238,231,219,.35);background:transparent;color:var(--bone);padding:0 22px;font:inherit}
+.signup input{flex:1;min-width:200px;height:52px;border-radius:999px;border:1px solid rgba(238,231,219,.35);background:transparent;color:var(--bone);padding:0 22px;font:inherit;font-size:16px}
 footer{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(238,231,219,.5)}
 
 @media (max-width:860px){
@@ -119,8 +124,13 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16
   .copy{flex-direction:column;align-items:flex-start}
   .play{width:96px;height:96px}
 }
+@media (max-width:640px){
+  .bar{grid-template-columns:1fr 1fr;row-gap:10px}
+  .switch{grid-column:1/-1;grid-row:2;justify-self:center}
+  .switch button{padding:0 11px;font-size:11px}
+}
 @media (prefers-reduced-motion:reduce){
-  .hero .poster{animation:none}
+  .hero .poster,.hero .poster.swap{animation:none}
   *{transition:none!important}
 }
 </style>
@@ -129,28 +139,28 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16
 
 <header class="bar">
   <a class="logo" href="#top" data-f="brand">MELANIST</a>
+  <nav class="switch" id="switch" aria-label="Choose the animal"></nav>
   <button class="bag mono" id="bagBtn" aria-live="polite">Bag (0)</button>
 </header>
 
 <main id="top">
-  <!-- ================= HERO ================= -->
-  <section class="hero" id="hero" aria-label="Drop film">
-    <img class="poster" id="poster" src="assets/hero-first.jpg" alt="">
-    <video id="film" playsinline preload="metadata" src="assets/film.mp4" aria-label="Drop film: the black leopard roars, then walks beside the model in the jacket"></video>
-    <img class="endframe" id="endframe" src="assets/hero-last.jpg" alt="">
+  <section class="hero fade" id="hero" aria-label="Drop film">
+    <img class="poster" id="poster" alt="">
+    <video id="film" playsinline preload="metadata"></video>
+    <img class="endframe" id="endframe" alt="">
     <div class="shade"></div>
 
-    <div class="copy" id="copy">
+    <div class="copy">
       <div>
-        <div class="mono" data-f="dropTag">Drop 01 · 300 made</div>
-        <h1 data-f="headline">Black on black.</h1>
-        <p data-f="intro">One in ten leopards is born black. The rosettes never leave. They just hide in the dark. So do ours.</p>
+        <div class="mono" data-a="tag"></div>
+        <h1 data-a="headline"></h1>
+        <p data-a="intro"></p>
       </div>
       <button class="play" id="playBtn" aria-label="Play the film with sound">
         <svg class="ring" viewBox="0 0 116 116" aria-hidden="true"><circle class="track" cx="58" cy="58" r="56"/><circle class="fill" id="ring" cx="58" cy="58" r="56"/></svg>
         <span class="inner">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
-          <span class="label" data-f="playLabel">Let him out</span>
+          <span class="label" data-a="playLabel"></span>
         </span>
       </button>
     </div>
@@ -158,26 +168,26 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16
     <div class="cap" id="cap" aria-live="polite"></div>
     <div class="progress" id="progress"></div>
 
-    <div class="end" id="end">
-      <h2 data-f="endLine">Now you've seen him.</h2>
+    <div class="end">
+      <h2 data-a="endLine"></h2>
       <div class="btns">
-        <a class="btn" href="#shop" data-f="ctaShop">Shop the bomber</a>
+        <a class="btn" href="#shop">Shop the coat</a>
         <button class="btn ghost" id="again">Watch again</button>
+        <button class="btn ghost" id="nextAnimal"></button>
       </div>
     </div>
   </section>
 
-  <!-- ================= PRODUCT ================= -->
   <section class="product" id="shop" aria-labelledby="pname">
     <div class="gallery">
       <div class="thumbs" id="thumbs" role="group" aria-label="Product photos"></div>
-      <img class="main" id="mainImg" src="assets/p-front.jpg" alt="">
+      <img class="main" id="mainImg" alt="">
     </div>
     <div class="info">
-      <div class="mono" data-f="dropTag">Drop 01 · 300 made</div>
-      <h2 id="pname" data-f="productName">The Rosette Bomber</h2>
-      <p class="price" data-f="price">€1.280</p>
-      <p class="desc" data-f="productDesc">Black lambskin, with leopard rosettes embossed into the leather. Black on black, so you only see them when the light hits. Crimson satin lining, gunmetal zip, ribbed knit collar and cuffs.</p>
+      <div class="mono" data-f="dropTag"></div>
+      <h2 id="pname" data-f="productName"></h2>
+      <p class="price" data-f="price"></p>
+      <p class="desc" data-f="productDesc"></p>
       <ul class="specs" id="specs"></ul>
       <fieldset>
         <legend class="mono">Size</legend>
@@ -188,32 +198,30 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16
     </div>
   </section>
 
-  <!-- ================= FACT BAND ================= -->
-  <section class="band" aria-labelledby="factTitle">
-    <div class="big" data-f="factBig">1 in 10</div>
+  <section class="band fade" aria-labelledby="factTitle">
+    <div class="big" data-a="factBig"></div>
     <div>
-      <div class="mono" id="factTitle" data-f="factLabel">Melanism</div>
-      <p data-f="factText">About one leopard in ten carries the gene that turns its coat black. The spots are still there, under the dark. Look at one in low sun and they come back.</p>
+      <div class="mono" id="factTitle" data-a="factLabel"></div>
+      <p data-a="factText"></p>
     </div>
   </section>
 
-  <!-- ================= LOOK ================= -->
   <section class="look" aria-labelledby="lookTitle">
     <div class="look-head">
-      <h2 id="lookTitle" data-f="lookTitle">Look 01</h2>
-      <span class="mono" data-f="modelCredit">Worn by Yas Min</span>
+      <h2 id="lookTitle" data-a="lookTitle"></h2>
+      <span class="mono">Worn by Yas Min</span>
     </div>
     <div class="look-grid">
-      <img src="assets/p-portrait.jpg" alt="Yas Min in the bomber, waist-up portrait on crimson">
-      <img src="assets/p-walk.jpg" alt="Yas Min walking away beside the black leopard">
+      <img id="lookA" alt="">
+      <img id="lookB" alt="">
     </div>
+    <div class="others" id="others" aria-label="See the coat with another animal"></div>
   </section>
 
-  <!-- ================= SIGNUP ================= -->
   <section class="signup" aria-labelledby="nextTitle">
     <div>
-      <div class="mono" data-f="nextTag">Drop 02 · coming soon</div>
-      <h2 id="nextTitle" data-f="nextLine">The next one is already awake.</h2>
+      <div class="mono" data-f="nextTag"></div>
+      <h2 id="nextTitle" data-f="nextLine"></h2>
     </div>
     <form id="signup" novalidate>
       <label class="mono" for="email">Email for first access</label>
@@ -230,106 +238,180 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16
 </footer>
 
 <script>
+{
 /* =====================================================================
-   DROP CONFIG: the only thing that changes per drop.
-   New animal / garment = new object here + new assets/ folder.
+   DROP CONFIG. The coat is shared; each animal brings its own film,
+   colours, copy, fact and look photos. Add an animal = add an object
+   to `animals` + an assets/<id>/ folder.
    ===================================================================== */
 const DROP = {
   brand: "MELANIST",
   dropTag: "Drop 01 · 300 made",
-  animal: "black leopard",
-  headline: "Black on black.",
-  intro: "One in ten leopards is born black. The rosettes never leave. They just hide in the dark. So do ours.",
-  playLabel: "Let him out",
-  captions: [ {t:0.2,text:"The roar."}, {t:2.8,text:"She walks in."}, {t:6.2,text:"Look closer."} ],
-  endLine: "Now you've seen him.",
-  ctaShop: "Shop the bomber",
-  productName: "The Rosette Bomber",
-  price: "€1.280",
-  productDesc: "Black lambskin, with leopard rosettes embossed into the leather. Black on black, so you only see them when the light hits. Crimson satin lining, gunmetal zip, ribbed knit collar and cuffs.",
-  specs: [["Shell","Lambskin, embossed"],["Lining","Crimson satin, rosette jacquard"],["Hardware","Gunmetal zip"],["Edition","300, numbered"]],
+  productName: "The Brocade Coat",
+  price: "€1.480",
+  productDesc: "Floor-length, fitted at the waist, cut to be worn open. Red silk-blend brocade with pink peonies woven into the cloth, so the flowers stand up off the fabric when the light hits them. Black satin lining.",
+  specs: [["Shell","Silk-blend brocade"],["Lining","Black silk satin"],["Length","Floor"],["Edition","300, numbered"]],
   sizes: ["XS","S","M","L","XL"],
   photos: [
-    {src:"assets/p-front.jpg", alt:"The bomber, front"},
-    {src:"assets/p-back.jpg",  alt:"The bomber, back, with one large embossed rosette"},
-    {src:"assets/p-lining.jpg",alt:"Open jacket showing the crimson satin lining"},
-    {src:"assets/p-cuff.jpg",  alt:"Close-up of the cuff, zip and embossed rosettes"}
+    {src:"assets/coat/p-front.jpg",  alt:"The brocade coat, front"},
+    {src:"assets/coat/p-back.jpg",   alt:"The brocade coat, back"},
+    {src:"assets/coat/p-detail.jpg", alt:"Close-up of the woven peonies"},
+    {src:"assets/coat/p-lining.jpg", alt:"The coat laid open, black satin lining"}
   ],
-  factBig: "1 in 10",
-  factLabel: "Melanism",
-  factText: "About one leopard in ten carries the gene that turns its coat black. The spots are still there, under the dark. Look at one in low sun and they come back.",
-  lookTitle: "Look 01",
-  modelCredit: "Worn by Yas Min",
   nextTag: "Drop 02 · coming soon",
   nextLine: "The next one is already awake.",
-  theme: { bg:"#7A0C12", ink:"#0C0A0A", bone:"#EEE7DB", accent:"#E8A317" }
+  animals: [
+    { id:"leopard", name:"Leopard", tag:"Black leopard · Look 01",
+      headline:"Seen in the dark.",
+      intro:"One in ten leopards is born black. The spots are still there. You just have to look.",
+      playLabel:"Let him out",
+      captions:[{t:0.2,text:"The roar."},{t:2.6,text:"She walks in."}],
+      endLine:"Now you've seen him.",
+      factBig:"1 in 10", factLabel:"Melanism",
+      factText:"About one leopard in ten carries the gene that turns its coat black. The rosettes are still there, under the dark. Catch one in low sun and they come back.",
+      lookTitle:"Look 01 · Leopard",
+      theme:{bg:"#16213B", accent:"#E8A317"} },
+    { id:"tiger", name:"Tiger", tag:"Bengal tiger · Look 02",
+      headline:"Burning bright.",
+      intro:"No two tigers wear the same stripes. Not even the left side and the right side match.",
+      playLabel:"Let him out",
+      captions:[{t:0.2,text:"The roar."},{t:2.8,text:"She walks in."},{t:6.2,text:"Look closer."}],
+      endLine:"She didn't blink.",
+      factBig:"1 of 1", factLabel:"Stripes",
+      factText:"Every tiger's stripes are unique to that animal. Shave one and the pattern is still there, printed on the skin underneath.",
+      lookTitle:"Look 02 · Tiger",
+      theme:{bg:"#1D3A2C", accent:"#F2A93B"} },
+    { id:"bear", name:"Bear", tag:"Grizzly · Look 03",
+      headline:"Heavyweight.",
+      intro:"Six hundred pounds that moves like it weighs nothing. She walks next to it like it's a dog.",
+      playLabel:"Let him out",
+      captions:[{t:0.2,text:"The roar."},{t:2.8,text:"She walks in."},{t:6.2,text:"Look closer."}],
+      endLine:"Still standing.",
+      factBig:"56 km/h", factLabel:"Grizzly",
+      factText:"A grizzly can hit around 56 km/h over a short sprint. That's faster than the fastest person who has ever lived.",
+      lookTitle:"Look 03 · Bear",
+      theme:{bg:"#474D54", accent:"#D49A45"} },
+    { id:"python", name:"Python", tag:"Burmese python · Look 04",
+      headline:"Hold still.",
+      intro:"It doesn't chase. It waits. Then it holds on.",
+      playLabel:"Let it out",
+      captions:[{t:0.2,text:"The strike."},{t:2.8,text:"She walks in."},{t:6.2,text:"Look closer."}],
+      endLine:"It chose her.",
+      factBig:"5 m+", factLabel:"Burmese python",
+      factText:"Burmese pythons can grow past five metres. They don't hunt by speed. They wait, sometimes for days, then strike once.",
+      lookTitle:"Look 04 · Python",
+      theme:{bg:"#3A1C38", accent:"#E0B84B"} }
+  ]
 };
 
-/* ---------- apply config ---------- */
-const root = document.documentElement.style;
-for (const [k,v] of Object.entries(DROP.theme)) root.setProperty('--'+k, v);
-document.title = `${DROP.brand} — ${DROP.dropTag.split('·')[0].trim()}`;
+/* ---------- static parts ---------- */
+const $ = id => document.getElementById(id);
 document.querySelectorAll('[data-f]').forEach(el => { const v = DROP[el.dataset.f]; if (typeof v === 'string') el.textContent = v; });
-document.getElementById('specs').innerHTML = DROP.specs.map(([a,b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('');
-document.getElementById('sizes').innerHTML = DROP.sizes.map((s,i) => `<label><input type="radio" name="size" value="${s}" ${i===2?'checked':''}><span>${s}</span></label>`).join('');
+$('specs').innerHTML = DROP.specs.map(([a,b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('');
+$('sizes').innerHTML = DROP.sizes.map((s,i) => `<label><input type="radio" name="size" value="${s}" ${i===2?'checked':''}><span>${s}</span></label>`).join('');
 
-/* ---------- gallery ---------- */
-const thumbs = document.getElementById('thumbs'), mainImg = document.getElementById('mainImg');
+const thumbs = $('thumbs'), mainImg = $('mainImg');
 DROP.photos.forEach((p,i) => {
   const b = document.createElement('button');
   b.setAttribute('aria-pressed', i===0); b.setAttribute('aria-label', p.alt);
-  b.innerHTML = `<img src="${p.src}" alt="">`;
+  const im = document.createElement('img'); im.src = p.src; im.alt = ''; b.appendChild(im);
   b.onclick = () => { mainImg.src = p.src; mainImg.alt = p.alt; thumbs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); };
   thumbs.appendChild(b);
 });
-mainImg.alt = DROP.photos[0].alt;
+mainImg.src = DROP.photos[0].src; mainImg.alt = DROP.photos[0].alt;
 
-/* ---------- bag (demo) ---------- */
 let bag = 0;
-document.getElementById('addBtn').onclick = () => {
+$('addBtn').onclick = () => {
   const size = document.querySelector('input[name=size]:checked').value;
-  bag++; document.getElementById('bagBtn').textContent = `Bag (${bag})`;
-  document.getElementById('note').textContent = `${DROP.productName}, size ${size}, added. (Demo: no checkout.)`;
+  bag++; $('bagBtn').textContent = `Bag (${bag})`;
+  $('note').textContent = `${DROP.productName}, size ${size}, added. (Demo: no checkout.)`;
 };
-document.getElementById('signup').onsubmit = e => {
+$('signup').onsubmit = e => {
   e.preventDefault();
-  const v = document.getElementById('email').value.trim();
-  document.getElementById('signupNote').textContent = /.+@.+\..+/.test(v) ? "You're on the list. (Demo: nothing is stored.)" : 'Enter a valid email address.';
+  const v = $('email').value.trim();
+  $('signupNote').textContent = /.+@.+\..+/.test(v) ? "You're on the list. (Demo: nothing is stored.)" : 'Enter a valid email address.';
 };
 
-/* ---------- film ---------- */
-const hero = document.getElementById('hero'), film = document.getElementById('film'),
-      ring = document.getElementById('ring'), cap = document.getElementById('cap'),
-      prog = document.getElementById('progress');
+/* ---------- animal switching ---------- */
+const hero = $('hero'), film = $('film'), poster = $('poster'), endframe = $('endframe'),
+      ring = $('ring'), cap = $('cap'), prog = $('progress');
 const C = 351.9;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (reduce) hero.classList.add('ended');
+const sw = $('switch'), others = $('others');
+let cur = null;
 
-// amber ring fills as the film buffers
+DROP.animals.forEach(a => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = a.name; b.dataset.id = a.id;
+  b.onclick = () => { location.hash = a.id; };
+  sw.appendChild(b);
+});
+
+function show(id){
+  const a = DROP.animals.find(x => x.id === id) || DROP.animals[0];
+  if (cur === a.id) return;
+  cur = a.id;
+  const root = document.documentElement.style;
+  root.setProperty('--bg', a.theme.bg); root.setProperty('--accent', a.theme.accent);
+  document.querySelectorAll('[data-a]').forEach(el => { el.textContent = a[el.dataset.a] ?? ''; });
+  sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === a.id));
+  document.title = `${DROP.brand} — ${a.name}`;
+
+  const base = `assets/${a.id}/`;
+  film.pause(); film.removeAttribute('src'); film.load();
+  hero.classList.remove('playing','ended'); cap.classList.remove('on'); cap.textContent = ''; prog.style.width = '0';
+  ring.style.strokeDashoffset = C;
+  poster.src = base + 'hero-first.jpg';
+  poster.classList.remove('swap'); void poster.offsetWidth; poster.classList.add('swap');
+  endframe.src = base + 'hero-last.jpg';
+  film.src = base + 'film.mp4'; film.preload = 'auto';
+  film.setAttribute('aria-label', `Film: the ${a.name.toLowerCase()} and Yas Min in the brocade coat`);
+  if (reduce) hero.classList.add('ended');
+
+  $('lookA').src = base + 'look-portrait.jpg'; $('lookA').alt = `Yas Min in the brocade coat with the ${a.name.toLowerCase()}`;
+  $('lookB').src = base + 'look-walk.jpg';     $('lookB').alt = `Yas Min walking away with the ${a.name.toLowerCase()}`;
+
+  const i = DROP.animals.indexOf(a), next = DROP.animals[(i+1) % DROP.animals.length];
+  $('nextAnimal').textContent = `Next: ${next.name}`;
+  $('nextAnimal').onclick = () => { location.hash = next.id; scrollTo({top:0}); };
+  others.innerHTML = '';
+  DROP.animals.filter(x => x !== a).forEach(x => {
+    const l = document.createElement('a'); l.className = 'btn ghost'; l.href = '#' + x.id;
+    l.textContent = `With the ${x.name.toLowerCase()}`;
+    l.addEventListener('click', () => scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}));
+    others.appendChild(l);
+  });
+}
+const fromHash = () => show(location.hash.slice(1));
+addEventListener('hashchange', fromHash);
+fromHash();
+
+/* ---------- film ---------- */
+const current = () => DROP.animals.find(x => x.id === cur);
 film.addEventListener('progress', () => {
   if (!film.duration || !film.buffered.length) return;
   const p = film.buffered.end(film.buffered.length-1) / film.duration;
   ring.style.strokeDashoffset = C * (1 - Math.min(1,p));
 });
 film.addEventListener('canplaythrough', () => ring.style.strokeDashoffset = 0);
-film.preload = 'auto';
 
 function play(){
   hero.classList.remove('ended'); hero.classList.add('playing');
   film.currentTime = 0; film.muted = false;
-  film.play().catch(() => { film.muted = true; film.play(); });
+  film.play().catch(() => { film.muted = true; film.play().catch(()=>{}); });
 }
-document.getElementById('playBtn').onclick = play;
-document.getElementById('again').onclick = play;
+$('playBtn').onclick = play;
+$('again').onclick = play;
 
 film.addEventListener('timeupdate', () => {
   const t = film.currentTime;
   prog.style.width = (t / (film.duration||1) * 100) + '%';
-  let c = ''; DROP.captions.forEach(x => { if (t >= x.t) c = x.text; });
+  let c = ''; (current()?.captions || []).forEach(x => { if (t >= x.t) c = x.text; });
   if (cap.textContent !== c) cap.textContent = c;
   cap.classList.toggle('on', !!c && t < film.duration - 0.6);
 });
 film.addEventListener('ended', () => { hero.classList.remove('playing'); hero.classList.add('ended'); cap.classList.remove('on'); });
+}
 </script>
 </body>
 </html>
