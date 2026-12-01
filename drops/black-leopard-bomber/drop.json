@@ -1,0 +1,57 @@
+{
+  "slug": "black-leopard-bomber",
+  "site": {
+    "brand": "MELANIST",
+    "dropTag": "Drop 01 · 300 made",
+    "animal": "black leopard",
+    "headline": "Black on black.",
+    "intro": "One in ten leopards is born black. The rosettes never leave. They just hide in the dark. So do ours.",
+    "playLabel": "Let him out",
+    "captions": [{"t": 0.2, "text": "The roar."}, {"t": 2.8, "text": "She walks in."}, {"t": 6.2, "text": "Look closer."}],
+    "endLine": "Now you've seen him.",
+    "ctaShop": "Shop the bomber",
+    "productName": "The Rosette Bomber",
+    "price": "€1.280",
+    "productDesc": "Black lambskin, with leopard rosettes embossed into the leather. Black on black, so you only see them when the light hits. Crimson satin lining, gunmetal zip, ribbed knit collar and cuffs.",
+    "specs": [["Shell", "Lambskin, embossed"], ["Lining", "Crimson satin, rosette jacquard"], ["Hardware", "Gunmetal zip"], ["Edition", "300, numbered"]],
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "factBig": "1 in 10",
+    "factLabel": "Melanism",
+    "factText": "About one leopard in ten carries the gene that turns its coat black. The spots are still there, under the dark. Look at one in low sun and they come back.",
+    "lookTitle": "Look 01",
+    "modelCredit": "Worn by Yas Min",
+    "nextTag": "Drop 02 · coming soon",
+    "nextLine": "The next one is already awake.",
+    "theme": {"bg": "#7A0C12", "ink": "#0C0A0A", "bone": "#EEE7DB", "accent": "#E8A317"}
+  },
+  "brief": {
+    "studio_colour_name": "deep crimson",
+    "animal": "black leopard",
+    "animal_look": "melanistic, jet black coat, faint tonal rosettes visible only in raking light",
+    "eye_colour": "amber",
+    "animal_action_a": "mid-roar, lunging, mouth wide open, fangs bright",
+    "animal_action_film": "the black leopard lunges at the camera with a chest-rattling roar",
+    "animal_sound": "a real leopard roar",
+    "garment_full": "a black lambskin bomber jacket with tonal leopard rosettes blind-embossed into the leather, ribbed black knit collar, cuffs and hem, matte gunmetal zip",
+    "garment_short": "the black embossed lambskin bomber",
+    "garment_detail": "the tonal leopard rosettes embossed into the leather",
+    "lining": "deep crimson satin with a subtle tonal rosette jacquard",
+    "styling": "crisp white shirt collar, black slim trousers, black leather ankle boots, yellow leather gloves",
+    "brand": "MELANIST"
+  },
+  "higgsfield": {
+    "yasmin_element": "ea5f40fd-652a-4771-8e13-4571de9db463",
+    "still_a": "ffcbd998-8a56-4101-a133-3d24370dccad",
+    "still_b": "3b412bac-56d2-4619-befc-55c464f1886e",
+    "take_1": "7de549f9-556d-49c1-8452-11dab1bebc43",
+    "take_2": "2e1d4b72-e3c9-4c47-8e19-f6aad8d2d059",
+    "product": {
+      "front": "f6d0be82-63f0-41e3-976a-bd92d299eab7",
+      "back": "344530ca-b836-4a94-9738-771c18f70394",
+      "lining": "fac29f51-fa88-46e6-9417-df5cabc9d19a",
+      "cuff": "5cfc92b0-c8ab-444f-8e44-5b41f9d83eaf",
+      "portrait": "dd8dd10a-153b-44a0-9fed-bbca85734fa2",
+      "walk": "54925cbd-6447-460e-ade3-a8f428e3616b"
+    }
+  }
+}
