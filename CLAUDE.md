@@ -13,6 +13,8 @@ One site template, one config per drop. A drop = one garment worn by Yas Min, sh
 - `brief/template.md` — the generation brief with {{slots}}.
 
 ## Fixed rules
+- **Brand:** Benjamin, with the small subline "voorbeeld premium kleding" under the logo. `DROP.brand` / `DROP.subline`.
+- **Type:** all big capital text uses Supreme Extrabold (self-hosted in `assets/fonts/`, Fontshare FFL licence, allowed for our own sites). Body Familjen Grotesk, labels Azeret Mono. Supreme is wide: test headlines at 320 px and 375 px wide, nothing may overflow.
 - **Model:** Yas Min in every drop. Higgsfield element id `ea5f40fd-652a-4771-8e13-4571de9db463` (handle `yasmin`). Put `<<<ea5f40fd-652a-4771-8e13-4571de9db463>>>` in every prompt that shows her. Never use a generated image of her as a face reference — only the element. That stops the face drifting.
 - **Garment consistency:** the garment's own reference photo (in drop.json) goes into every shot that shows it. Product shots are made once per garment, not per animal.
 - **Styling:** bare hands with silver rings. No gloves.

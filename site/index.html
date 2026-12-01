@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>MELANIST — The Brocade Coat</title>
+<title>Benjamin — The Brocade Coat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Azeret+Mono:wght@400;500&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/Supreme-Extrabold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Supreme';src:url('assets/fonts/Supreme-Extrabold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Supreme';src:url('assets/fonts/Supreme-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
 /* DESIGN SYSTEM: --bg and --accent change per animal (from DROP.animals[].theme); ink, bone and type stay. */
 :root{
   --bg:#16213B; --ink:#0C0A0A; --bone:#EEE7DB; --accent:#E8A317;
-  --display:'Anton',Impact,sans-serif;
+  --display:'Supreme','Arial Black',sans-serif;
   --body:'Familjen Grotesk',system-ui,sans-serif;
   --mono:'Azeret Mono',ui-monospace,monospace;
   --pad:clamp(20px,4vw,56px);
@@ -21,6 +24,7 @@
 html,body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,video{display:block;max-width:100%}
 a{color:inherit}
+.copy h1,.end h2,.info h2,.band .big,.look-head h2,.signup h2,.cap,.logo b{font-weight:800;letter-spacing:-.01em;text-wrap:balance}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -29,7 +33,9 @@ button{font:inherit;cursor:pointer}
 /* top bar + animal switcher */
 .bar{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px var(--pad);pointer-events:none}
 .bar>*{pointer-events:auto}
-.logo{font-family:var(--display);font-size:22px;letter-spacing:.06em;text-decoration:none;justify-self:start}
+.logo{font-family:var(--display);text-decoration:none;justify-self:start;display:flex;flex-direction:column;gap:2px;line-height:1}
+.logo b{font-size:20px;text-transform:uppercase;letter-spacing:.04em}
+.logo small{font-family:var(--body);font-weight:500;font-size:10px;letter-spacing:.02em;opacity:.7}
 .bag{justify-self:end;background:none;border:1px solid rgba(238,231,219,.4);color:var(--bone);border-radius:999px;padding:9px 16px}
 .switch{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(12,10,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(238,231,219,.18)}
 .switch button{border:0;background:transparent;color:var(--bone);border-radius:999px;min-height:40px;padding:0 16px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s}
@@ -48,7 +54,8 @@ button{font:inherit;cursor:pointer}
 @keyframes swapIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
 .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,10,.88) 0%,rgba(12,10,10,.15) 45%,rgba(12,10,10,0) 70%);pointer-events:none}
 .copy{position:absolute;left:var(--pad);bottom:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;transition:opacity .4s}
-.copy h1{font-family:var(--display);font-weight:400;font-size:clamp(60px,11vw,168px);line-height:.88;margin:10px 0 14px;text-transform:uppercase}
+.copy h1{font-family:var(--display);font-size:clamp(34px,8.4vw,132px);line-height:.92;margin:10px 0 14px;text-transform:uppercase}
+.copy>div{max-width:100%}
 .copy p{max-width:36ch;margin:0;font-size:17px;line-height:1.45;color:rgba(238,231,219,.86)}
 .hero.playing .copy,.hero.ended .copy{opacity:0;pointer-events:none}
 .play{position:relative;width:116px;height:116px;flex:none;border-radius:50%;border:0;background:var(--ink);color:var(--bone);display:grid;place-items:center;padding:0}
@@ -57,14 +64,14 @@ button{font:inherit;cursor:pointer}
 .play .track{stroke:rgba(238,231,219,.15)}
 .play .fill{stroke:var(--accent);stroke-dasharray:351.9;stroke-dashoffset:351.9;transition:stroke-dashoffset .3s}
 .play .inner{display:flex;flex-direction:column;align-items:center;gap:6px}
-.play .label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.cap{position:absolute;left:var(--pad);bottom:calc(var(--pad) + 18px);font-family:var(--display);font-size:clamp(28px,4vw,52px);text-transform:uppercase;opacity:0;transition:opacity .5s;pointer-events:none}
+.play .label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.cap{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 18px);font-family:var(--display);font-size:clamp(24px,3.6vw,46px);text-transform:uppercase;opacity:0;transition:opacity .5s;pointer-events:none}
 .cap.on{opacity:1}
 .progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);opacity:0}
 .hero.playing .progress{opacity:1}
 .end{position:absolute;left:var(--pad);bottom:var(--pad);right:var(--pad);opacity:0;pointer-events:none;transition:opacity .6s .2s}
 .hero.ended .end{opacity:1;pointer-events:auto}
-.end h2{font-family:var(--display);font-weight:400;font-size:clamp(48px,8vw,120px);line-height:.9;margin:0 0 22px;text-transform:uppercase}
+.end h2{font-family:var(--display);font-size:clamp(30px,6.6vw,100px);line-height:.95;margin:0 0 22px;text-transform:uppercase}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--bone);background:var(--bone);color:var(--ink);font-weight:600;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--bone)}
@@ -78,7 +85,7 @@ button{font:inherit;cursor:pointer}
 .thumbs button[aria-pressed=true]{opacity:1;border-color:var(--accent)}
 .thumbs img{aspect-ratio:3/4;object-fit:cover;width:100%}
 .main{aspect-ratio:3/4;width:100%;object-fit:cover;background:#151212;border-radius:4px}
-.info h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,5vw,76px);line-height:.95;margin:12px 0;text-transform:uppercase}
+.info h2{font-family:var(--display);font-size:clamp(30px,4vw,60px);line-height:1;margin:12px 0;text-transform:uppercase}
 .price{font-size:22px;margin:0 0 22px}
 .desc{line-height:1.6;color:rgba(238,231,219,.8);max-width:46ch}
 .specs{list-style:none;padding:0;margin:22px 0;border-top:1px solid rgba(238,231,219,.15)}
@@ -97,20 +104,20 @@ legend{margin-bottom:10px}
 
 /* fact band */
 .band{background:var(--bg);padding:clamp(56px,8vw,110px) var(--pad);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
-.band .big{font-family:var(--display);font-size:clamp(88px,15vw,230px);line-height:.85;color:var(--bone);white-space:nowrap}
+.band .big{font-family:var(--display);font-size:clamp(48px,12vw,190px);line-height:.9;color:var(--bone);white-space:nowrap}
 .band p{font-size:clamp(18px,2vw,24px);line-height:1.45;max-width:38ch;margin:12px 0 0}
 
 /* look */
 .look{padding:clamp(64px,8vw,120px) var(--pad)}
 .look-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.look-head h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,72px);margin:0;text-transform:uppercase}
+.look-head h2{font-family:var(--display);font-size:clamp(26px,4vw,58px);margin:0;text-transform:uppercase}
 .look-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .look-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
 .others{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 
 /* signup */
 .signup{padding:clamp(64px,8vw,120px) var(--pad);border-top:1px solid rgba(238,231,219,.12);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
-.signup h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,96px);line-height:.9;margin:10px 0 0;text-transform:uppercase}
+.signup h2{font-family:var(--display);font-size:clamp(28px,5vw,80px);line-height:.95;margin:10px 0 0;text-transform:uppercase}
 .signup form{display:flex;gap:10px;flex-wrap:wrap}
 .signup label{width:100%}
 .signup input{flex:1;min-width:200px;height:52px;border-radius:999px;border:1px solid rgba(238,231,219,.35);background:transparent;color:var(--bone);padding:0 22px;font:inherit;font-size:16px}
@@ -122,12 +129,17 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16
   .thumbs{flex-direction:row;order:2}
   .thumbs button{width:72px}
   .copy{flex-direction:column;align-items:flex-start}
-  .play{width:96px;height:96px}
+  .play{width:auto;height:52px;border-radius:999px;padding:0 22px 0 18px;border:1px solid var(--accent)}
+  .play svg.ring{display:none}
+  .play .inner{flex-direction:row;gap:10px}
+  .play .label{font-size:12px;letter-spacing:.1em}
 }
 @media (max-width:640px){
   .bar{grid-template-columns:1fr 1fr;row-gap:10px}
   .switch{grid-column:1/-1;grid-row:2;justify-self:center}
-  .switch button{padding:0 11px;font-size:11px}
+  .switch button{padding:0 10px;font-size:11px;letter-spacing:.06em}
+  .bag{padding:8px 12px}
+  .btns .btn{padding:0 18px}
 }
 @media (prefers-reduced-motion:reduce){
   .hero .poster,.hero .poster.swap{animation:none}
@@ -138,7 +150,7 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16
 <body>
 
 <header class="bar">
-  <a class="logo" href="#top" data-f="brand">MELANIST</a>
+  <a class="logo" href="#top"><b data-f="brand">Benjamin</b><small data-f="subline">voorbeeld premium kleding</small></a>
   <nav class="switch" id="switch" aria-label="Choose the animal"></nav>
   <button class="bag mono" id="bagBtn" aria-live="polite">Bag (0)</button>
 </header>
@@ -233,7 +245,7 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16
 </main>
 
 <footer class="mono">
-  <span data-f="brand">MELANIST</span>
+  <span><span data-f="brand">Benjamin</span> · <span data-f="subline">voorbeeld premium kleding</span></span>
   <span>Demo drop. No real sales.</span>
 </footer>
 
@@ -245,7 +257,8 @@ footer{padding:28px var(--pad);display:flex;justify-content:space-between;gap:16
    to `animals` + an assets/<id>/ folder.
    ===================================================================== */
 const DROP = {
-  brand: "MELANIST",
+  brand: "Benjamin",
+  subline: "voorbeeld premium kleding",
   dropTag: "Drop 01 · 300 made",
   productName: "The Brocade Coat",
   price: "€1.480",
